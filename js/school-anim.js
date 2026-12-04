@@ -9,7 +9,8 @@ var cvs=[].slice.call(D.querySelectorAll('canvas.sa-anim')); if(!cvs.length) ret
 var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function pal(c){
   var dark=H.getAttribute('data-theme')==='dark', cs=getComputedStyle(c);
-  var acc=(cs.getPropertyValue('--sa-accent')||'').trim()||'#b80013';
+  var acc=(cs.getPropertyValue('--sa-accent')||'').trim(), b;
+  if(!acc){ b=D.querySelector('.btn-primary'); acc=b?getComputedStyle(b).backgroundColor:''; if(!acc||/rgba\(0, 0, 0, 0\)|transparent/.test(acc)) acc='#b80013'; } /* фирменный цвет — как у главной кнопки */
   return dark?{ink:'#e6e9f0',paper:'#16222f',road:'#1f2b3a',dash:'#6b7788',win:'#16222f',lit:'#c9a227',acc:acc,card:'#ff8fb8',red:'#e8475a',sky:'rgba(0,0,0,0)'}
              :{ink:'#1c1c28',paper:'#ffffff',road:'#eceef2',dash:'#9aa0aa',win:'#ffffff',lit:'#ffe9a6',acc:acc,card:'#ff8fb8',red:'#e23b3b',sky:'rgba(0,0,0,0)'};
 }
