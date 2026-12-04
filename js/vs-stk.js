@@ -146,7 +146,8 @@ function measure(cmp){
 }
 function bottomEdge(){ /* нижняя панель «Маршрут / Позвонить / Записаться» на телефоне: стикер встаёт над ней */
   var vh=innerHeight, r;
-  if(bar&&getComputedStyle(bar).display!=='none'){ r=bar.getBoundingClientRect(); if(r.height>0&&r.top<vh&&r.top>vh*.5) return r.top; }
+  /* панель могла ещё выезжать снизу (r.top за краем экрана) — берём её место по высоте; запас 10 px: повёрнутый стикер шире своей рамки */
+  if(bar&&getComputedStyle(bar).display!=='none'){ r=bar.getBoundingClientRect(); if(r.height>0&&r.height<vh*.4) return Math.min(r.top>vh*.5&&r.top<vh?r.top:vh,vh-r.height)-10; }
   return vh;
 }
 function corners(w,h,top,inset){
