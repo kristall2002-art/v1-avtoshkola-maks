@@ -620,6 +620,9 @@ html[data-theme="dark"] #contacts .sec-bg::after{background:rgba(5,12,24,.55)}
 <style id="map-fix">#contacts .mapbox .map-static img{background:#e9eef3}#contacts .map-actions{display:grid!important;grid-template-columns:1fr!important;gap:8px;width:100%}#contacts .map-actions .btn{grid-column:auto!important;width:100%;min-height:48px;justify-content:center;text-align:center;white-space:normal;line-height:1.2}#contacts .way-note{margin:2px 0 10px;padding:0 14px;font-size:13.5px;line-height:1.4}#contacts .way-note b{font-weight:600}#contacts .map-actions{padding-bottom:12px}@media (max-width:767px){#contacts .mapbox .vl-tel,#contacts .mapbox .map-actions{padding-left:14px;padding-right:14px;box-sizing:border-box}#contacts .mapbox .map-actions{padding-bottom:14px}}@media (max-width:380px){#contacts .map-actions .btn{font-size:14px;padding-left:12px;padding-right:12px}}</style>
 <style id="mx-etap2">
 /* «МАКС», этап 2: группы, автопарк, отзывы карточками */
+/* читаемость на цветном фоне (Сергей 04.12): вступление и подпись экрана — на плашке, в тёмной теме — тёмной */
+.nk-intro,.nk-hint{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.84);color:#14233a}
+[data-theme="dark"] .nk-intro,[data-theme="dark"] .nk-hint{background:rgba(12,16,26,.68);color:#e9edf4}
 .mx-grps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mx-grp{display:flex;flex-direction:column;gap:2px;padding:12px 14px;min-width:0}
 .mx-grp b{font-size:17px;line-height:1.25}
