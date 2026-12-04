@@ -1,10 +1,10 @@
-/* Анимация «грустный пришёл — счастливый уехал» (Сергей 04.12, вариант 5): контурная, со шлагбаумом.
+/* Анимация «грустный пришёл — счастливый уехал» (Сергей 04.12, вариант 5): контурная; шлагбаума нет, машина едет передом.
    Рисует <canvas class="sa-anim" data-school="«МАКС»">: человечек идёт в автошколу, выбегает с правами, садится
    в машину и уезжает туда, откуда пришёл; цикл 12,5 с. Только canvas, без картинок; 12 кадров в секунду и только
    пока виден экран; без анимации (reduce motion, режим для слабовидящих) — один неподвижный кадр. Цвета — из темы. */
 (function(){
 'use strict';
-var D=document, H=D.documentElement, W=320, HH=112, T=150, FPS=12;
+var D=document, H=D.documentElement, HH=112, T=150, FPS=12;
 var cvs=[].slice.call(D.querySelectorAll('canvas.sa-anim')); if(!cvs.length) return;
 var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function pal(c){
@@ -15,22 +15,22 @@ function pal(c){
 }
 function ease(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
 function lerp(a,b,t){return a+(b-a)*t;}
-function tl(f){
+function tl(f,G){
   var s={door:0,prog:0,lit:0,carx:null,cardoor:0,carwa:0,man:null};
-  if(f<60) s.man=['sad',lerp(-10,192,f/60),f*.42]; else if(f<64) s.man=['sad',192,60*.42];
+  if(f<60) s.man=['sad',lerp(-10,G.door,f/60),f*.42]; else if(f<64) s.man=['sad',G.door,60*.42];
   if(f>=58&&f<68) s.door=f<64?ease((f-58)/5):1-ease((f-64)/4);
   if(f>=66&&f<88){s.prog=(f-66)/22;s.lit=Math.floor(s.prog*6);}
   if(f>=88){s.prog=1;s.lit=6;}
   if(f>=112){s.prog=Math.max(0,1-(f-112)/10);s.lit=Math.floor(s.prog*6);}
-  if(f>=64&&f<86){var t=ease((f-64)/22);s.carx=lerp(372,150,t);}
-  else if(f>=86&&f<118) s.carx=150;
-  else if(f>=118&&f<146) s.carx=lerp(150,-40,Math.pow((f-118)/28,1.7));
+  if(f>=64&&f<86){var t=ease((f-64)/22);s.carx=lerp(G.W+52,G.park,t);}
+  else if(f>=86&&f<118) s.carx=G.park;
+  else if(f>=118&&f<146) s.carx=lerp(G.park,-40,Math.pow((f-118)/28,1.7));
   if(s.carx!==null) s.carwa=-s.carx/3.6;
   if(f>=106&&f<116) s.cardoor=f<110?ease((f-106)/3):1-ease((f-110)/5);
   if(f>=86&&f<92) s.door=ease((f-86)/5);
   if(f>=92&&f<100) s.door=1-ease((f-92)/8);
-  if(f>=88&&f<96) s.man=['happy',192,(f-88)*.9,0];
-  else if(f>=96&&f<108){var u=(f-96)/12; s.man=['happy',lerp(192,152,u),(f-88)*.9,u];}
+  if(f>=88&&f<96) s.man=['happy',G.door,(f-88)*.9,0];
+  else if(f>=96&&f<108){var u=(f-96)/12; s.man=['happy',lerp(G.door,G.park+2,u),(f-88)*.9,u];}
   return s;
 }
 function Painter(c){
@@ -60,15 +60,15 @@ function Painter(c){
     for(var i=0;i<3;i++){ var yy=cy+3+((f*.9+i*2.3)%6); line([[cx-2+i*3.2,yy],[cx-2.4+i*3.2,yy+1.4]],'#5aa0e6',.7,true); } }
   function spark(cx,cy,f){ [[-7,-4],[7,-6],[-5,-12],[6,-14]].forEach(function(d,i){ if((f+i*3)%8<5){ var a=cx+d[0],b=cy+d[1];
     line([[a-1.2,b],[a+1.2,b]],'#e0a800',.8,true); line([[a,b-1.2],[a,b+1.2]],'#e0a800',.8,true);} }); }
-  function car(cx,yw,f0,wa,door){ var fc=-1; function X(d){return cx+d*fc;}
-    poly([[X(-19),yw-3],[X(-19),yw-8],[X(-12),yw-9.5],[X(19),yw-9.5],[X(20),yw-6],[X(20),yw-3]],P.paper);
-    poly([[X(-9),yw-9.5],[X(-5),yw-15],[X(9),yw-15],[X(14),yw-9.5]],P.paper);
-    poly([[X(-7.2),yw-10],[X(-4.2),yw-14],[X(1.6),yw-14],[X(1.6),yw-10]],P.paper);
-    poly([[X(2.6),yw-10],[X(2.6),yw-14],[X(8.4),yw-14],[X(12),yw-10]],P.paper);
-    rect(X(-19),yw-5.2,X(20),yw-4.4,P.acc,true);
-    if(door>0) rect(X(-1),yw-14,X(-1+8*door),yw-4,P.ink,true);
-    rect(X(18),yw-8,X(20),yw-6.4,'#ffd84d',true);
-    [-11.5,12].forEach(function(wx){ ell(X(wx),yw-3.4,3.6,3.6,P.ink,true); ell(X(wx),yw-3.4,1.8,1.8,P.paper,true);
+  function car(cx,yw,f0,wa,door){ var fc=-1; function X(d){return cx+d*fc;}  /* +d — перед машины; едет влево, перед слева */
+    poly([[X(-19),yw-3],[X(-19),yw-9],[X(-16),yw-10],[X(15),yw-10],[X(20),yw-7.2],[X(20),yw-3]],P.paper);
+    poly([[X(-14),yw-10],[X(-12),yw-15.5],[X(2),yw-15.5],[X(8.5),yw-10]],P.paper);
+    poly([[X(-12.6),yw-10.6],[X(-11.1),yw-14.6],[X(-4.6),yw-14.6],[X(-4.6),yw-10.6]],P.paper);
+    poly([[X(-3.6),yw-10.6],[X(-3.6),yw-14.6],[X(1.7),yw-14.6],[X(7),yw-10.6]],P.paper);
+    rect(X(-19),yw-5.4,X(20),yw-4.6,P.acc,true);
+    if(door>0) rect(X(-3.4),yw-14.6,X(-3.4+7*door),yw-4,P.ink,true);
+    rect(X(18.2),yw-8.6,X(20),yw-6.8,'#ffd84d',true); rect(X(-19),yw-8.6,X(-18),yw-6.8,'#e23b3b',true);
+    [-12,12].forEach(function(wx){ ell(X(wx),yw-3.4,3.6,3.6,P.ink,true); ell(X(wx),yw-3.4,1.8,1.8,P.paper,true);
       for(var j=0;j<2;j++){ var an=wa+j*Math.PI/2; line([[X(wx)+Math.cos(an)*1.7,yw-3.4+Math.sin(an)*1.7],[X(wx)-Math.cos(an)*1.7,yw-3.4-Math.sin(an)*1.7]],P.ink,.6,true); } }); }
   function building(x0,y1,door,prog,lit,name){ var w=96,h=56,x1=x0+w,y0=y1-h;
     rect(x0,y0,x1,y1,P.paper); rect(x0,y1-4,x1,y1,P.paper); rect(x0-3,y0-3,x1+3,y0+1,P.paper);
@@ -85,18 +85,18 @@ function Painter(c){
   function cloud(cx,cy){ ell(cx,cy,8,4,P.paper); ell(cx+7,cy-2,7,5,P.paper); ell(cx+13,cy+.5,6,3.6,P.paper); }
   this.draw=function(f,name){
     var cw=c.clientWidth, ch=c.clientHeight, r=Math.min(2,window.devicePixelRatio||1);
+    if(!cw||!ch||cw>3000) return;
     if(c.width!==Math.round(cw*r)||c.height!==Math.round(ch*r)){ c.width=Math.round(cw*r); c.height=Math.round(ch*r); }
-    P=pal(c); k=c.width/W; x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,c.width,c.height);
-    x.save(); x.translate(0,-16*k); /* сцена 320×128, сверху срезано 16 */
-    [[20,22],[150,14],[250,26]].forEach(function(p){ var cx=(p[0]+f*(W+40)/T)%(W+40)-30; cloud(cx,p[1]+8); });
+    var W=Math.max(320,HH*cw/ch), door=Math.round(W*.6), G={W:W,door:door,park:door-44};
+    P=pal(c); k=c.height/HH; x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,c.width,c.height);
+    x.save(); x.translate(0,-16*k); /* сцена высотой 128, сверху срезано 16 */
+    [[20,22],[150,14],[250,26],[400,18]].forEach(function(p){ if(p[0]>W) return; var cx=(p[0]+f*(W+40)/T)%(W+40)-30; cloud(cx,p[1]+8); });
     line([[0,84],[W,84]],P.ink,.5,true);
-    tree(22,84,1.2); tree(60,84,1); tree(120,84,1.1);
-    var s=tl(f); building(144,84,s.door,s.prog,s.lit,name);
+    [.07,.19,.38].forEach(function(q,i){ tree(W*q,84,[1.2,1,1.1][i]); }); if(W>420) tree(door+70,84,1.05);
+    var s=tl(f,G); building(door-48,84,s.door,s.prog,s.lit,name);
     rect(0,84,W,94,P.paper); rect(0,94,W,116,P.road);
     for(var dx=0;dx<W;dx+=20) rect(dx+4,104.5,dx+14,105.5,P.dash,true);
     line([[0,116],[W,116]],P.ink,.5,true);
-    var up=0; if(s.carx!==null&&f>=118&&f<146&&Math.abs(s.carx-96)<60) up=ease(1-Math.abs(s.carx-96)/60);
-    rect(92,96,96,114,P.paper); var an=-up*1.35; line([[94,99],[94-30*Math.cos(an),99+30*Math.sin(an)]],P.acc,2.2,true);
     var m=s.man;
     if(m&&m[0]==='happy'&&m[3]>0){ var yf=lerp(88,112,m[3]); person(m[1],yf,m[2],'happy',-1); spark(m[1],yf-30,f); }
     if(s.carx!==null) car(s.carx,113,-1,s.carwa,s.cardoor);
