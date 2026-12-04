@@ -86,7 +86,7 @@ function collect(){ /* text blocks, media, controls and small painted leaves; re
     e=all[k]; tn=e.tagName;
     if(SKIP[tn]||(mq&&mq.contains(e))) continue;
     if(e instanceof SVGElement){ if(tn==='svg') items.push(e); continue; }
-    if(MEDIA[tn]||ownText(e)||!e.firstElementChild){ e._ro=e.closest('[style*="opacity"]'); items.push(e); }
+    if(MEDIA[tn]||ownText(e)||!e.firstElementChild){ e._ro=e.closest('[style*="opacity"],.rv'); items.push(e); }
   }
 }
 function visItems(){
@@ -95,7 +95,7 @@ function visItems(){
   for(k=0;k<items.length;k++){
     e=items[k]; r=e.getBoundingClientRect();
     if(r.width>0&&r.height>0&&r.right>0&&r.left<vw&&r.bottom>0&&r.top<vh){
-      if(e._ro&&parseFloat(e._ro.style.opacity)<.999) r={left:r.left,right:r.right,top:r.top-40,bottom:r.bottom+40,width:r.width,height:r.height+80}; /* still sliding in: reserve its travel */
+      if(e._ro&&parseFloat(e._ro.style.opacity!==''?e._ro.style.opacity:getComputedStyle(e._ro).opacity)<.999) r={left:r.left,right:r.right,top:r.top-40,bottom:r.bottom+40,width:r.width,height:r.height+80}; /* still sliding in: reserve its travel */
       out.push({e:e,r:r});
     }
   }
@@ -105,13 +105,13 @@ function hit(r,R){return r.width>0&&r.height>0&&r.right>R.l&&r.left<R.r&&r.botto
 function eo(e,c){ /* effective opacity (0 for hidden): invisible text must not block a corner */
   var v=c.o.get(e); if(v!==undefined) return v;
   var cs=getComputedStyle(e), p=e.parentElement, x=parseFloat(cs.opacity);
-  if(isNaN(x)) x=1; if(x<.08&&e.style.opacity==='0') x=1; /* waiting for a reveal animation: it will be visible soon */
+  if(isNaN(x)) x=1; if(x<.08&&(e.style.opacity==='0'||e.classList.contains('rv'))) x=1; /* waiting for a reveal animation (.rv на сайтах школ): it will be visible soon */
   if(cs.visibility==='hidden') x=0;
   v=x*(p?eo(p,c):1); c.o.set(e,v); return v;
 }
 function blocksEl(e,r,R,c){ /* r: border box of e, already known to touch R */
   if(e.closest(DECOR)) return false;
-  if(eo(e,c)<.08) return false;
+  if(eo(e,c)<.08&&!e.closest('.dots')) return false; /* точки навигации прячутся и появляются — место под ними всегда занято */
   if(MEDIA[e.tagName]||e instanceof SVGElement||e.classList.contains('marq')) return true;
   var cn=e.childNodes, n, j, rs, any=false, k;
   for(k=0;k<cn.length;k++){
