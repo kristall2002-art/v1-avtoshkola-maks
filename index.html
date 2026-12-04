@@ -645,6 +645,16 @@ html[data-theme="dark"] #contacts .sec-bg::after{background:rgba(5,12,24,.55)}
 }
 </style>
 <style id="map-fix">#contacts .mapbox .map-static img{background:#e9eef3}#contacts .map-actions{display:grid!important;grid-template-columns:1fr!important;gap:8px;width:100%}#contacts .map-actions .btn{grid-column:auto!important;width:100%;min-height:48px;justify-content:center;text-align:center;white-space:normal;line-height:1.2}#contacts .way-note{margin:2px 0 10px;padding:0 14px;font-size:13.5px;line-height:1.4}#contacts .way-note b{font-weight:600}#contacts .map-actions{padding-bottom:12px}@media (max-width:767px){#contacts .mapbox .vl-tel,#contacts .mapbox .map-actions{padding-left:14px;padding-right:14px;box-sizing:border-box}#contacts .mapbox .map-actions{padding-bottom:14px}}@media (max-width:380px){#contacts .map-actions .btn{font-size:14px;padding-left:12px;padding-right:12px}}#contacts .map-actions .btn:last-child{display:flex!important}#contacts .vl-offs,#contacts .vl-contacts .mapbox{text-align:center}#contacts .vl-ol li{justify-items:center;padding-left:0}#contacts .vl-ol .addr-link{justify-self:center}#contacts .vl-tel,#contacts .a4-mail{justify-content:center}</style>
+<style id="sa-anim">
+#about .sec-head.sa-wide{width:100%!important;max-width:100%!important;box-sizing:border-box}
+#about .sa-anim{--sa-accent:var(--accent-l,#b80013);display:block;width:100%;max-width:100%;min-width:0;aspect-ratio:320/112;margin-top:8px}
+#about .sa-wide .h2{white-space:nowrap}
+@media (max-width:991px){#about .sa-wide .h2{font-size:clamp(18px,6.1vw,30px)}}
+@media (min-width:992px){
+#about .sec-head.sa-wide{display:block!important;max-width:none!important}
+#about .sa-wide .sa-anim{aspect-ratio:auto;height:clamp(160px,31vh,250px);margin-top:12px}
+}
+</style>
 <style id="dl-fill">
 #contacts .vl-ol{counter-reset:fil}
 #contacts .vl-ol>li{counter-increment:fil;border:1px solid rgba(20,24,40,.14);border-radius:14px;padding:9px 12px!important;background:rgba(255,255,255,.55);box-sizing:border-box;min-width:0;overflow-wrap:anywhere;text-wrap:balance}
