@@ -111,7 +111,8 @@ function eo(e,c){ /* effective opacity (0 for hidden): invisible text must not b
 }
 function blocksEl(e,r,R,c){ /* r: border box of e, already known to touch R */
   if(e.closest(DECOR)) return false;
-  if(eo(e,c)<.08&&!e.closest('.dots')) return false; /* точки навигации прячутся и появляются — место под ними всегда занято */
+  if(e.closest('.dots')) return false; /* точки навигации — отдельной полосой, см. dotsStrip() */
+  if(eo(e,c)<.08) return false;
   if(MEDIA[e.tagName]||e instanceof SVGElement||e.classList.contains('marq')) return true;
   var cn=e.childNodes, n, j, rs, any=false, k;
   for(k=0;k<cn.length;k++){
@@ -126,8 +127,15 @@ function blocksEl(e,r,R,c){ /* r: border box of e, already known to touch R */
   var cs=getComputedStyle(e), bg=cs.backgroundColor, a=/rgba\(.*,\s*([\d.]+)\)$/.exec(bg); /* icon, dot, bar */
   return !!((bg&&bg!=='transparent'&&(!a||parseFloat(a[1])>.1))||(cs.borderTopStyle!=='none'&&parseFloat(cs.borderTopWidth)>0)||cs.backgroundImage!=='none');
 }
+function dotsStrip(){ /* видимая полоса точек навигации справа (кнопки 44 px, точка 8 px по центру) */
+  var dz=D.getElementById('dots'), r;
+  if(!dz) return null; r=dz.getBoundingClientRect();
+  if(!(r.width>0&&r.height>0)) return null;
+  var cx=r.left+r.width/2; return {left:cx-22,right:cx+22,top:r.top,bottom:r.bottom,width:44,height:r.height};
+}
 function freeIn(list,x,y,w,h,mg,c){
-  var R={l:x-mg,t:y-mg,r:x+w+mg,b:y+h+mg}, k, it;
+  var R={l:x-mg,t:y-mg,r:x+w+mg,b:y+h+mg}, k, it, ds=dotsStrip();
+  if(ds&&ds.right>R.l&&ds.left<x+w+4&&ds.bottom>R.t&&ds.top<R.b) return false;
   for(k=0;k<list.length;k++){ it=list[k]; if(hit(it.r,R)&&blocksEl(it.e,it.r,R,c)) return false; }
   return true;
 }
@@ -141,8 +149,9 @@ function bottomEdge(){ /* нижняя панель «Маршрут / Позв�
   return vh;
 }
 function corners(w,h,top,inset){
-  var vw=H.clientWidth, vb=bottomEdge();
-  return {tr:{x:vw-inset-w,y:top,t:4},tl:{x:inset,y:top,t:-4},br:{x:vw-inset-w,y:vb-inset-h,t:-3},bl:{x:inset,y:vb-inset-h,t:3}};
+  var vw=H.clientWidth, vb=bottomEdge(), ds=dotsStrip(), rx=vw-inset-w;
+  if(ds&&ds.left<vw&&ds.left>vw*.6) rx=Math.min(rx,ds.left-8-w); /* правые углы — левее точек навигации */
+  return {tr:{x:rx,y:top,t:4},tl:{x:inset,y:top,t:-4},br:{x:rx,y:vb-inset-h,t:-3},bl:{x:inset,y:vb-inset-h,t:3}};
 }
 function findSpot(){
   var top=Math.max((hdr?hdr.getBoundingClientRect().bottom:0)+24,72), inset=wide()?24:14, mg=wide()?12:10;
@@ -345,8 +354,8 @@ if(rmq.addEventListener) rmq.addEventListener('change',onRm);
 /* окно, меню, смена экрана, режим для слабовидящих: под стикером меняется всё — уходим и ищем место заново */
 var stMO=new MutationObserver(function(ms){
   if(!active()){ pause(); return; }
-  if(ms.some(function(m){return m.attributeName==='data-sec';})){ if(st.shown) hide(null,'now'); st.sec=+D.body.getAttribute('data-sec')||0; kick(1100); }
-  else if(!st.shown&&!st.exitA) kick(900);
+  if(ms.some(function(m){return m.attributeName==='data-sec';})){ itemsT=-1e9; if(st.shown) hide(null,'now'); st.sec=+D.body.getAttribute('data-sec')||0; kick(1100); }
+  else { itemsT=-1e9; if(!st.shown&&!st.exitA) kick(900); }
 });
 stMO.observe(D.body,{attributes:true,attributeFilter:['class','data-sec']});
 stMO.observe(H,{attributes:true,attributeFilter:['data-hc']});
