@@ -722,6 +722,7 @@ html[data-theme="dark"] #contacts .sec-bg::after{background:rgba(5,12,24,.55)}
   <a href="#contacts" data-go="contacts"><span>Филиалы</span></a>
   <a href="#book" data-go="book"><span>Записаться</span></a>
   <a href="#docs" data-go="docs"><span>Документы</span></a>
+  <a class="mm-offer" href="predlozhenie/?v=20261204b"><span>Спецпредложение для автошколы «МАКС» — 9&nbsp;990&nbsp;₽</span></a>
   <a href="credits.html"><span>О сайте</span></a>
   <div class="mm-set">
     <div class="mm-tools" role="group" aria-label="Размер текста, контраст и тема"><button type="button" data-proxy="#fsDown" aria-label="Мельче"><span>А−</span></button><button type="button" data-proxy="#fsUp" aria-label="Крупнее"><span>А+</span></button><button type="button" data-proxy="#hcBtn" aria-label="Для слабовидящих"><svg class="ico"><use href="#ico-eye"/></svg></button><button type="button" data-proxy="#themeBtn" aria-label="Тёмная / светлая тема"><svg class="ico moon"><use href="#ico-moon"/></svg><svg class="ico sun"><use href="#ico-sun"/></svg></button></div>
@@ -2066,21 +2067,9 @@ html[data-theme="dark"] #contacts .sec-bg::after{background:rgba(5,12,24,.55)}
 <!-- visits-counter: заход на сайт школы; без cookies и хранилища, IP не сохраняется; ?k=1 — наш просмотр -->
 <script>(function(){try{var q=location.search,s=(location.pathname.split('/')[1]||'').toLowerCase();if(!s)return;var n=0,done=false,iv=setInterval(function(){if(done)return;if(document.visibilityState==='visible')n++;if(n<3)return;done=true;clearInterval(iv);var u='https://rinazolotareva.ru/vseti-api/avto-hit?s='+encodeURIComponent(s)+'&k='+(/[?&]k=1\b/.test(q)?1:0)+'&w='+(navigator.webdriver?1:0)+'&m='+(/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?1:0);if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u;},1000);}catch(e){}})();</script>
 <!--offer-->
-<style id="vs-offer-css">
-.vs-offer{position:fixed;left:14px;bottom:calc(var(--bar-h,70px) + 14px + env(safe-area-inset-bottom,0px));z-index:350;display:flex;flex-direction:column;gap:1px;max-width:calc(100vw - 28px);padding:10px 18px 11px;border-radius:16px;text-decoration:none;color:#1a1400;background:linear-gradient(135deg,#ffe58a,#e8c766 45%,#c9a227);font:600 14px/1.25 Inter,system-ui,sans-serif;box-shadow:0 0 0 0 rgba(232,199,102,.75),0 10px 28px -8px rgba(7,26,24,.55);animation:vsPulse 2.2s ease-out infinite}
-.vs-offer b{font-weight:700;font-size:15px}
-.vs-offer span{font-size:13px;opacity:.85}
-.vs-offer:hover,.vs-offer:focus-visible{filter:brightness(1.06)}
-@keyframes vsPulse{0%{box-shadow:0 0 0 0 rgba(232,199,102,.75),0 10px 28px -8px rgba(7,26,24,.55)}70%{box-shadow:0 0 0 16px rgba(232,199,102,0),0 10px 28px -8px rgba(7,26,24,.55)}100%{box-shadow:0 0 0 0 rgba(232,199,102,0),0 10px 28px -8px rgba(7,26,24,.55)}}
-@media (prefers-reduced-motion:reduce){.vs-offer{animation:none}}
-html[data-hc="1"] .vs-offer{animation:none;background:#ffe14d;color:#000;outline:2px solid #000}
-.vs-offer i{font-style:normal}
-/* 04.12, «МАКС»: экраны высокие — на телефоне контент начинается под кнопкой, а не под ней (у «Джека» экраны короче) */
-@media (max-width:860px) and (min-width:341px) and (min-height:601px){html:root body .sec:not(.sec-hero) .sec-scroll{padding-top:calc(var(--hdr-h,56px) / var(--zc,1) + 60px)!important}}
-@media (max-width:860px){.vs-offer{left:10px;top:calc(var(--hdr-h,56px) + 8px);bottom:auto;padding:6px 12px 7px;border-radius:12px;max-width:calc(100vw - 56px)}.vs-offer b{font-size:13px}.vs-offer span{font-size:12px}}
-@media (max-width:340px),(max-height:600px) and (max-width:860px){.vs-offer{top:calc((var(--hdr-h,56px) - 38px) / 2);left:8px;padding:3px 10px 4px;border-radius:10px;max-width:none;white-space:nowrap}.vs-offer .vs-full{display:none}.vs-offer b{font-size:12px}.vs-offer span{font-size:11px}}
-</style>
-<a class="vs-offer" href="predlozhenie/?v=20261204a"><b>Спецпредложение<i class="vs-full"> для автошколы «МАКС»</i></b><span>Нажмите →</span></a>
+<link rel="stylesheet" href="css/vs-stk.css?v=20261204b">
+<a class="promo-stk" id="promoStk" href="predlozhenie/?v=20261204b" style="display:none" aria-label="Спецпредложение для автошколы «МАКС»: 9 990 ₽"><span class="ps-a">спецпредложение</span><b>9&nbsp;990&nbsp;₽</b><span class="ps-t">для автошколы «МАКС»</span></a>
+<script src="js/vs-stk.js?v=20261204b" defer></script>
 <!--/offer-->
 </body>
 </html>
