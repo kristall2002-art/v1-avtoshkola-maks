@@ -47,28 +47,7 @@ for(i=0;i<50;i++) stars.push(el('i','stk-st',sp));
 var chars=[].slice.call(btn.querySelectorAll('.stk-c'));
 var bEl=btn.querySelector('b'), bNodes=bEl?[].slice.call(bEl.childNodes):[], bText=bEl?bEl.textContent:'', bDirty=false;
 function restoreB(){ if(!bEl||!bDirty) return; bDirty=false; bEl.textContent=''; bNodes.forEach(function(n){bEl.appendChild(n);}); }
-/* цена отщёлкивается ВНИЗ: с 14 990 до 9 990 ₽ шагами по 500, к концу медленнее (Сергей 04.12 через KATE) */
-var PM=/^(\D*)(\d[\d\s]*\d|\d)(.*)$/.exec(bText), P_ADD=5000, P_STEP=500, P_DUR=3000;
-var pSep=PM&&/\s/.exec(PM[2])?/\s/.exec(PM[2])[0]:'', pTarget=PM?parseInt(PM[2].replace(/\D/g,''),10):0;
-function pFmt(v){var s=String(v);return (PM?PM[1]:'')+(pSep?s.replace(/\B(?=(\d{3})+(?!\d))/g,pSep):s)+(PM?PM[3]:'');}
-function widenB(){ /* место под самую длинную цену: стикер не меняет размер, пока цена бежит */
-  if(!bEl||!PM) return; restoreB(); bEl.style.minWidth='';
-  var keep=[].slice.call(bEl.childNodes); bEl.textContent=pFmt(pTarget+P_ADD);
-  var w=bEl.getBoundingClientRect().width; bEl.textContent=''; keep.forEach(function(n){bEl.appendChild(n);});
-  if(w>0) bEl.style.minWidth=Math.ceil(w/(st.Z||1))+'px';
-}
-function priceDown(d){
-  if(!bEl||!PM) return;
-  var N=Math.round(P_ADD/P_STEP), t0=now()+(d||0), last=-1;
-  bDirty=true; bEl.textContent=pFmt(pTarget+P_ADD);
-  var tick=function(){
-    var p=Math.min(1,Math.max(0,(now()-t0)/P_DUR)), e=1-Math.pow(1-p,1.7), k=p>=1?N:Math.min(N-1,Math.floor(e*N));
-    if(k!==last){ last=k; bEl.textContent=pFmt(pTarget+P_ADD-k*P_STEP);
-      if(k>0) an(bEl,[{transform:'translateY(-4px)',opacity:.55},{transform:'none',opacity:1}],{duration:200,easing:'cubic-bezier(.2,.8,.3,1)'}); }
-    if(p<1) st.raf=requestAnimationFrame(tick); else {st.raf=0;restoreB();}
-  };
-  st.raf=requestAnimationFrame(tick);
-}
+/* цена статична: старая 14 990 ₽ зачёркнута, новая 9 990 ₽ крупно — в разметке (Сергей 04.12: «отщёлкивание — шляпа»; перечёркнутая цена) */
 H.appendChild(layer);
 
 /* ---------- helpers ---------- */
@@ -162,7 +141,7 @@ function freeIn(list,x,y,w,h,mg,c){
   return true;
 }
 function measure(cmp){
-  layer.classList.toggle('cmp',cmp); widenB(); lock();
+  layer.classList.toggle('cmp',cmp); lock();
   st.Z=zoomK(); st.w=btn.offsetWidth*st.Z; st.h=btn.offsetHeight*st.Z;
 }
 function bottomEdge(){ /* нижняя панель «Маршрут / Позвонить / Записаться» на телефоне: стикер встаёт над ней */
@@ -283,7 +262,6 @@ function show(){
   place(s); st.first=false;
   st.fx=FX[st.sec%FX.length];
   FXF[st.fx]();
-  priceDown(st.fx==='flip'?1000:450);
   layer.setAttribute('data-s','on');
   st.shown=true; st.secShown=st.sec; st.lastShow=now();
   clearInterval(st.watch); st.watch=setInterval(function(){ if(st.shown&&!stillFree()) hide(null,'now'); },500);

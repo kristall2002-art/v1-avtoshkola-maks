@@ -13,6 +13,7 @@ html[data-hc="1"] .stk-fl{display:none!important}
 .promo-stk .ps-a{font-family:var(--disp);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 .promo-stk b{font-family:var(--disp);font-size:26px;line-height:1.05;letter-spacing:-.02em;transition:text-shadow .35s}
 .promo-stk .ps-t{font-size:13px;line-height:1.25;text-wrap:balance}
+.promo-stk .ps-old{font-family:var(--disp);font-size:14px;line-height:1;margin-top:3px;opacity:.72;white-space:nowrap;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#c62828}
 .promo-stk:hover b,.promo-stk:focus-visible b{text-shadow:0 0 14px rgba(255,251,230,.95)}
 .promo-stk::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.62) 50%,transparent 64%);transform:translateX(-130%);pointer-events:none}
 @keyframes stk-sheen{0%{transform:translateX(-130%)}16%,100%{transform:translateX(130%)}}
@@ -32,6 +33,7 @@ html[data-theme="light"] .stk-fl{--s1:#e3b93a;--s2:#b88a14;--s3:#0c7d74}
 .stk-fl.cmp .promo-stk{padding:9px 14px 10px;gap:1px}
 .stk-fl.cmp .promo-stk .ps-a{font-size:10px;letter-spacing:.12em}
 .stk-fl.cmp .promo-stk b{font-size:21px}
+.stk-fl.cmp .promo-stk .ps-old{font-size:12px;margin-top:2px}
 .stk-fl.cmp .promo-stk .ps-t{font-size:11.5px;line-height:1.2}
 .stk-fl .promo-stk::after{animation:none}
 .stk-w{display:inline-block;white-space:nowrap}
